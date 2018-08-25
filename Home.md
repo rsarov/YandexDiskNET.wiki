@@ -1,1 +1,1 @@
-Welcome to the YandexDiskNET wiki!
+Welcome to the YandexDiskNET samples.
