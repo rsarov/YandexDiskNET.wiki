@@ -100,7 +100,7 @@ namespace ConAppYandexDiskTest
 <br>
 
 <details>
-   <summary>Download file or folder sync and async win app</summary>
+   <summary>Download, upload file sync and async win app</summary>
 
 ```c#
 using System;
