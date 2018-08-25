@@ -1,7 +1,7 @@
 Welcome to the YandexDiskNET samples.
 
 <details>
-   <summary>Download file or folder sync and async</summary>
+   <summary>Download file or folder sync and async console app</summary>
 
    ```c#
 using System;
