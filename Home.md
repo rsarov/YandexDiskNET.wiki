@@ -16,7 +16,7 @@ namespace ConAppYandexDiskTest
         {
             string oauth = "your token";
             YandexDiskRest disk = new YandexDiskRest(oauth);
-            ResInfo resInfoFields = disk.GetResInfo(2000, "fb2-642954-644081", SortField.Size,
+            ResInfo resInfoFields = disk.GetResInfo(2000, "your/res", SortField.Size,
                 new ResFields[] {
                     //ResFields.Antivirus_status,
                     //ResFields.Created,
