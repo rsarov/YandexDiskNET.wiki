@@ -1,6 +1,9 @@
 Welcome to the YandexDiskNET samples.
 
-```c#
+<details>
+   <summary>Download file or folder sync and async</summary>
+
+   ```c#
 using System;
 using System.IO;
 using YandexDiskNET;
@@ -44,3 +47,7 @@ namespace ConAppYandexDiskTest
     }
 }
 ```
+  </details>
+<br>
+
+
