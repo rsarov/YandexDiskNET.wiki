@@ -99,8 +99,6 @@ namespace WinFormsYndexDiskTest
                 textBox.Text += string.Format("Success uploaded {0}", Path.GetFileName(sourceFileName)) + "\r\n";
             else
                 textBox.Text += string.Format(err.Message) + "\r\n";
-
-
         }
 
         //progress view for win form
@@ -112,7 +110,6 @@ namespace WinFormsYndexDiskTest
         }
     }
 }
-
 ```
   </details>
 <br>
