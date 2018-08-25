@@ -1,6 +1,55 @@
 Welcome to the YandexDiskNET samples.
 
 <details>
+   <summary>View recources</summary>
+
+```c#
+using System;
+using System.IO;
+using YandexDiskNET;
+
+namespace ConAppYandexDiskTest
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string oauth = "your token";
+            YandexDiskRest disk = new YandexDiskRest(oauth);
+            ResInfo resInfoFields = disk.GetResInfo(2000, "fb2-642954-644081", SortField.Size,
+                new ResFields[] {
+                    //ResFields.Antivirus_status,
+                    //ResFields.Created,
+                    ResFields.Md5,
+                    //ResFields.Media_type,
+                    //ResFields.Mime_type,
+                    //ResFields.Modified,
+                    ResFields.Name,
+                    //ResFields.Path,
+                    //ResFields.Preview,
+                    //ResFields.Public_key,
+                    //ResFields.Public_url,
+                    ResFields.Sha256,
+                    //ResFields.Size,
+                    //ResFields.Type,
+                    ResFields._Embedded
+                },
+                10, true, "120x240"
+                );
+            foreach (var s in resInfoFields._Embedded.Items)
+            {
+                Console.WriteLine("{0} - {1}", s.Name, s.Sha256);
+            }
+
+            Console.Read();
+        }        
+    }
+}
+```
+  </details>
+<br>
+
+<details>
    <summary>Download file or folder sync and async console app</summary>
 
    ```c#
