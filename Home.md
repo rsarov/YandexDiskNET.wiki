@@ -1,1 +1,46 @@
 Welcome to the YandexDiskNET samples.
+
+```c#
+using System;
+using System.IO;
+using YandexDiskNET;
+
+//Download file or folder sync and async
+namespace ConAppYandexDiskTest
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string oauth = "your token";
+            string sourceFileName = "test/test.zip";
+            string destFileName = @"E:\downloads\test.zip";
+
+            YandexDiskRest disk = new YandexDiskRest(oauth);
+
+            var err = disk.DownloadResource(sourceFileName, destFileName);
+            if(err.Message == null)
+                Console.WriteLine("Success downloaded {0}", Path.GetFileName(sourceFileName));
+            else
+                Console.WriteLine(err.Message);
+
+            destFileName = @"E:\downloads\test1.zip";
+            disk.DownloadResourceAcync(sourceFileName, destFileName, SetProgressChange()).Wait();
+            if (err.Message == null)
+                Console.WriteLine("Success async downloaded {0}", Path.GetFileName(sourceFileName));
+            else
+                Console.WriteLine(err.Message);
+
+            Console.Read();
+        }
+
+        //progress view for console
+        public static Progress<double> SetProgressChange()
+        {
+            Progress<double> progressChange = new Progress<double>();
+            progressChange.ProgressChanged += (send, value) => Console.WriteLine((int)value);
+            return progressChange;
+        }
+    }
+}
+```
