@@ -50,4 +50,71 @@ namespace ConAppYandexDiskTest
   </details>
 <br>
 
+<details>
+   <summary>Download file or folder sync and async win app</summary>
+
+```c#
+using System;
+using System.IO;
+using System.Windows.Forms;
+using YandexDiskNET;
+
+namespace WinFormsYndexDiskTest
+{
+    public partial class FormMain : Form
+    {
+        public FormMain()
+        {
+            InitializeComponent();
+        }
+
+        private async void buttonTest_Click(object sender, EventArgs e)
+        {
+            string oauth = "your token";
+            string sourceFileName = "test/test.zip";
+            string destFileName = @"E:\downloads\test.zip";
+
+            YandexDiskRest disk = new YandexDiskRest(oauth);
+
+            var err = disk.DownloadResource(sourceFileName, destFileName);
+            if (err.Message == null)
+                textBox.Text += string.Format("Success downloaded {0}", Path.GetFileName(sourceFileName)) + "\r\n";
+            else
+                textBox.Text += string.Format(err.Message) + "\r\n";
+
+            err = disk.UploadResource("test3/test16.zip", destFileName, true);
+            if (err.Message == null)
+                textBox.Text += string.Format("Success uploaded {0}", Path.GetFileName(sourceFileName)) + "\r\n";
+            else
+                textBox.Text += string.Format(err.Message) + "\r\n";
+
+            err = await disk.DownloadResourceAcync(sourceFileName, destFileName, SetProgressChange());
+            if (err.Message == null)
+                textBox.Text += string.Format("Success downloaded {0}", Path.GetFileName(sourceFileName)) + "\r\n";
+            else
+                textBox.Text += string.Format(err.Message) + "\r\n";
+
+            err = await disk.UploadResourceAsync("test3/test17.zip", destFileName, true, SetProgressChange());
+            if (err.Message == null)
+                textBox.Text += string.Format("Success uploaded {0}", Path.GetFileName(sourceFileName)) + "\r\n";
+            else
+                textBox.Text += string.Format(err.Message) + "\r\n";
+
+
+        }
+
+        //progress view for win form
+        public Progress<double> SetProgressChange()
+        {
+            Progress<double> progressChange = new Progress<double>();
+            progressChange.ProgressChanged += (send, value) => progressBar.Value = (int)value;
+            return progressChange;
+        }
+    }
+}
+
+```
+  </details>
+<br>
+
 
