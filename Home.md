@@ -27,8 +27,11 @@ namespace ConAppYandexDiskTest
                 DiskFields.Used_space,
                 DiskFields.User
             });
-            Console.WriteLine("User: {0}\nTotal: size {1} bytes\nUsed: {2} bytes", diskInfoFeilds.User.Login, diskInfoFeilds.Total_space, diskInfoFeilds.Used_space);
-            Console.Read();
+           if(diskInfoFeilds.ErrorResponse.Message == null)            
+                Console.WriteLine("User: {0}\nTotal: size {1} bytes\nUsed: {2} bytes", diskInfoFeilds.User.Login, diskInfoFeilds.Total_space, diskInfoFeilds.Used_space);
+            else
+                Console.WriteLine("No connect to disk");
+            Console.Read();            
         }        
     }
 }
