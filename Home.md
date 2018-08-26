@@ -70,15 +70,21 @@ namespace ConAppYandexDiskTest
                     //ResFields.Public_url,
                     ResFields.Sha256,
                     //ResFields.Size,
-                    //ResFields.Type,
+                    ResFields.Type,
                     ResFields._Embedded
                 },
                 10, true, "120x240"
                 );
-            foreach (var s in resInfoFields._Embedded.Items)
+            if(resInfoFields.ErrorResponse.Message == null)
             {
-                Console.WriteLine("{0} - {1}", s.Name, s.Sha256);
+                Console.WriteLine("{0} - {1}", resInfoFields.Name, resInfoFields.Type);
+
+                if(resInfoFields._Embedded.Items.Count != 0)
+                    foreach (var s in resInfoFields._Embedded.Items)
+                        Console.WriteLine("{0} - {1}", s.Name, s.Sha256);              
             }
+            else
+                Console.WriteLine(resInfoFields.ErrorResponse.Message);
 
             Console.Read();
         }        
