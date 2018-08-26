@@ -1,5 +1,41 @@
 Welcome to the YandexDiskNET samples.
+<details>
+   <summary>View disk info with select fields</summary>
 
+```c#
+using System;
+using System.IO;
+using YandexDiskNET;
+
+namespace ConAppYandexDiskTest
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string oauth = "your token";
+            YandexDiskRest disk = new YandexDiskRest(oauth);
+            DiskInfo diskInfo = disk.GetDiskInfo();
+
+            DiskInfo diskInfoFeilds = disk.GetDiskInfo(new DiskFields[] {
+                //DiskFields.Is_paid,
+                //DiskFields.Max_file_size,
+                //DiskFields.System_folders,
+                DiskFields.Total_space,
+                ////DiskFields.Trash_size,
+                //DiskFields.Unlimited_autoupload_enabled,
+                DiskFields.Used_space,
+                DiskFields.User
+            });
+            Console.WriteLine("User: {0}\nTotal: size {1} bytes\nUsed: {2} bytes", diskInfoFeilds.User.Login, diskInfoFeilds.Total_space, diskInfoFeilds.Used_space);
+            Console.Read();
+        }        
+    }
+}
+
+```
+  </details>
+<br>
 <details>
    <summary>View recources</summary>
 
