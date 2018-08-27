@@ -285,5 +285,82 @@ namespace ConAppYandexDiskTest
 ```
   </details>
 <br>
+<details>
+   <summary>View all files ordered by date download</summary>
+
+```c#
+using System;
+using System.IO;
+using YandexDiskNET;
+
+namespace ConAppYandexDiskTest
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string oauth = "your token";           
+            YandexDiskRest disk = new YandexDiskRest(oauth);
+            ResInfo filesByDateFields = disk.GetResourceByDate(
+                (int)5e6,
+                new Media_type[]
+                {
+                    Media_type.Audio,
+                    Media_type.Backup,
+                    Media_type.Compressed,
+                    Media_type.Book,
+                    Media_type.Data,
+                    Media_type.Development,
+                    Media_type.Diskimage,
+                    Media_type.Document,
+                    Media_type.Encoded,
+                    Media_type.Executable,
+                    Media_type.Flash,
+                    Media_type.Font,
+                    Media_type.Image,
+                    Media_type.Settings,
+                    Media_type.Spreadsheet,
+                    Media_type.Text,
+                    Media_type.Unknown,
+                    Media_type.Video,
+                    Media_type.Web
+                },
+                new ResFields[] {
+                    ResFields.Antivirus_status,
+                    ResFields.Created,
+                    ResFields.Md5,
+                    ResFields.Media_type,
+                    ResFields.Mime_type,
+                    ResFields.Modified,
+                    ResFields.Name,
+                    ResFields.Path,
+                    ResFields.Preview,
+                    ResFields.Public_key,
+                    ResFields.Public_url,
+                    ResFields.Sha256,
+                    ResFields.Size,
+                    ResFields.Type,
+                    ResFields._Embedded
+                },
+                true, "120x240"
+                );
+            if (filesByDateFields.ErrorResponse.Message == null)
+            {
+                Console.WriteLine("{0} - {1}", filesByDateFields.Name, filesByDateFields.Type);
+
+                if(filesByDateFields._Embedded.Items.Count != 0)
+                    foreach (var s in filesByDateFields._Embedded.Items)
+                        Console.WriteLine("{0} - {1} - {2}", s.Name, s.Path, s.Created);              
+            }
+            else
+                Console.WriteLine(filesByDateFields.ErrorResponse.Message);
+
+            Console.Read();
+        }        
+    }
+}
+```
+  </details>
+<br>
 
 
