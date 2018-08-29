@@ -362,5 +362,61 @@ namespace ConAppYandexDiskTest
 ```
   </details>
 <br>
+<details>
+   <summary>View all files with public url</summary>
+
+```c#
+using System;
+using System.IO;
+using YandexDiskNET;
+
+namespace ConAppYandexDiskTest
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string oauth = "your token";           
+            YandexDiskRest disk = new YandexDiskRest(oauth);
+            ResInfo filesByPublicFields = disk.GetResourcePublic(
+                500,
+                null, //TypeRes.File, 
+                new ResFields[] {
+                    //ResFields.Antivirus_status,
+                    //ResFields.Created,
+                    //ResFields.Md5,
+                    //ResFields.Media_type,
+                    //ResFields.Mime_type,
+                    //ResFields.Modified,
+                    ResFields.Name,
+                    ResFields.Path,
+                    //ResFields.Preview,
+                    //ResFields.Public_key,
+                    ResFields.Public_url,
+                    //ResFields.Sha256,
+                    //ResFields.Size,
+                    //ResFields.Type,
+                    ResFields._Embedded
+                },
+                0, true, "120x240"
+                );
+            if (filesByPublicFields.ErrorResponse.Message == null)
+            {
+                Console.WriteLine("{0} - {1}", filesByPublicFields.Name, filesByPublicFields.Public_url);
+
+                if(filesByPublicFields._Embedded.Items.Count != 0)
+                    foreach (var s in filesByPublicFields._Embedded.Items)
+                        Console.WriteLine("{0} - {1} - {2}", s.Name, s.Path, s.Public_url);              
+            }
+            else
+                Console.WriteLine(filesByPublicFields.ErrorResponse.Message);
+
+            Console.Read();
+        }        
+    }
+}
+```
+  </details>
+<br>
 
 
