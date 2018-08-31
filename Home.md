@@ -474,5 +474,77 @@ namespace YandexDiskNET
 ```
   </details>
 <br>
+<details>
+   <summary>Create, Delete, Copy, Move, Restore and Public resource</summary>
+
+```c#
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace YandexDiskNET
+{
+    class Program
+    {       
+        static void Main(string[] args)
+        {
+            string oauth = "your token";
+            YandexDiskRest disk = new YandexDiskRest(oauth);
+            string folder = "NewFolder";
+            string copy = "NewFolder1";
+            string move = "NewFolder2";
+
+            var e = disk.DeleteResource(folder, true);
+            if (e.Message == null)
+                Console.WriteLine("{0} delete successful.", folder);
+            else
+                Console.WriteLine(e.Message);
+
+            e = disk.CreateFolder(folder);
+            if (e.Message == null)
+                Console.WriteLine("{0} created successful.", folder);
+            else
+                Console.WriteLine(e.Message);
+
+            e = disk.CopyResource(folder, copy, true);
+            if (e.Message == null)
+                Console.WriteLine("{0} - {1} copy successful.", folder, copy);
+            else
+                Console.WriteLine(e.Message);
+
+            e = disk.MoveResource(folder, move, true);
+            if (e.Message == null)
+                Console.WriteLine("{0} - {1} move successful.", folder, move);
+            else
+                Console.WriteLine(e.Message);
+
+            e = disk.DeleteResource(move, true);
+            if (e.Message == null)
+                Console.WriteLine("{0} delete successful.", move);
+            else
+                Console.WriteLine(e.Message);
+
+            e = disk.RestoreResource(move, folder, true);
+            if (e.Message == null)
+                Console.WriteLine("{0} - {1} restore successful.", move, folder);
+            else
+                Console.WriteLine(e.Message);
+
+            e = disk.PublicResource(folder);
+            if (e.Message == null)
+                Console.WriteLine("{0} public successful.", folder);
+            else
+                Console.WriteLine(e.Message);
+            Console.Read();
+        }
+    }
+}
+
+```
+  </details>
+<br>
 
 
