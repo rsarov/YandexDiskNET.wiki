@@ -418,5 +418,61 @@ namespace ConAppYandexDiskTest
 ```
   </details>
 <br>
+<details>
+   <summary>View trash</summary>
+
+```c#
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace YandexDiskNET
+{
+    class Program
+    {       
+        static void Main(string[] args)
+        {
+            string oauth = "your token";
+            YandexDiskRest disk = new YandexDiskRest(oauth);            
+            ResInfo recycleInfoFields = disk.GetRecycleInfo((int)1e7, null, SortDeleted.Deleted,
+              new ResFields[] {
+                    //ResFields.Antivirus_status,
+                    //ResFields.Created,
+                    //ResFields.Md5,
+                    //ResFields.Media_type,
+                    //ResFields.Mime_type,
+                    //ResFields.Modified,
+                    ResFields.Name,
+                    ResFields.Path,
+                    //ResFields.Preview,
+                    //ResFields.Public_key,
+                    //ResFields.Public_url,
+                    //ResFields.Sha256,
+                    //ResFields.Size,
+                    //ResFields.Type,
+                    ResFields._Embedded
+              },
+              0, true, "120x240"
+              );
+            if (recycleInfoFields.ErrorResponse.Error == null)
+            {
+                if(recycleInfoFields._Embedded.Items.Count != 0)                
+                    foreach (var s in recycleInfoFields._Embedded.Items)
+                        Console.Out.WriteLine("{0} - {1}", s.Name, s.Path);           
+                else
+                    Console.Out.WriteLine("Rubbish empty");
+            }
+            else
+                Console.Out.WriteLine(recycleInfoFields.ErrorResponse.Message);            
+            Console.Read();
+        }
+    }
+}
+```
+  </details>
+<br>
 
 
